@@ -164,3 +164,4 @@ Open your browser and go to: **http://localhost:5001**
 ## License
 
 MIT — free to use for learning and personal projects.
+# ai_resume_analyser
