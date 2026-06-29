@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer & Job Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">📄</span>
+        <div>
+          <h1>AI Resume Analyzer</h1>
+          <p>Match your resume to any job description</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card">
+      <h2>Upload your resume & paste a job description</h2>
+      <p class="hero-text">
+        Get instant AI-powered feedback on how well your resume matches a role —
+        including match score, ATS tips, missing skills, and improvement suggestions.
+      </p>
+    </section>
+
+    <form id="analyze-form" class="form-grid" novalidate>
+      <div class="card upload-card">
+        <label class="field-label" for="resume">Resume (PDF or DOCX)</label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="resume" name="resume" accept=".pdf,.docx" hidden>
+          <div class="dropzone-content">
+            <div class="dropzone-icon" aria-hidden="true">⬆️</div>
+            <p class="dropzone-title">Drag & drop your resume here</p>
+            <p class="dropzone-subtitle">or click to browse (max 10 MB)</p>
+            <p class="file-name" id="file-name">No file selected</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card job-card">
+        <label class="field-label" for="job-description">Job Description</label>
+        <textarea
+          id="job-description"
+          name="job_description"
+          rows="14"
+          placeholder="Paste the full job description here — include required skills, responsibilities, and qualifications for the best results."
+          required
+        ></textarea>
+        <p class="hint">Minimum 50 characters required</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="analyze-btn">
+          <span class="btn-text">Analyze Resume</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+      </div>
+    </form>
+
+    <div id="error-message" class="alert alert-error hidden" role="alert"></div>
+    <div id="info-message" class="alert alert-info hidden" role="status"></div>
+
+    <section id="loading" class="loading hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Analyzing your resume with AI…</p>
+      <p class="loading-sub">Extracting text, comparing skills, and generating recommendations</p>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-header">
+        <h2>Analysis Results</h2>
+        <p id="results-filename" class="results-filename"></p>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-card match-card">
+          <span class="score-label">Match Percentage</span>
+          <div class="score-ring" id="match-ring">
+            <span class="score-value" id="match-percentage">0%</span>
+          </div>
+        </div>
+        <div class="score-card ats-card">
+          <span class="score-label">ATS Score</span>
+          <div class="score-ring" id="ats-ring">
+            <span class="score-value" id="ats-score">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="recommendation-banner" id="recommendation-banner">
+        <strong>Recommendation:</strong>
+        <span id="final-recommendation"></span>
+      </div>
+
+      <p class="summary-text" id="job-fit-summary"></p>
+
+      <div class="results-grid">
+        <article class="result-card">
+          <h3>✅ Matching Skills</h3>
+          <ul id="matching-skills" class="tag-list"></ul>
+        </article>
+
+        <article class="result-card">
+          <h3>⚠️ Missing Skills</h3>
+          <ul id="missing-skills" class="tag-list tag-list-warning"></ul>
+        </article>
+
+        <article class="result-card">
+          <h3>💪 Strengths</h3>
+          <ul id="strengths" class="bullet-list"></ul>
+        </article>
+
+        <article class="result-card">
+          <h3>📉 Weaknesses</h3>
+          <ul id="weaknesses" class="bullet-list"></ul>
+        </article>
+
+        <article class="result-card">
+          <h3>🔑 Keyword Suggestions</h3>
+          <ul id="keyword-suggestions" class="tag-list tag-list-keywords"></ul>
+        </article>
+
+        <article class="result-card full-width">
+          <h3>📝 Resume Improvement Suggestions</h3>
+          <ul id="resume-improvements" class="bullet-list numbered"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built with Flask & Groq AI · PDF/DOCX parsing with pdfplumber & python-docx</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
